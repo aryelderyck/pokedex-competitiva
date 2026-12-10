@@ -48,6 +48,7 @@ def test_multiplicador_tipo_duplo(ataque, defesa, esperado):
         [],
         [Tipo.FOGO, Tipo.AGUA, Tipo.PLANTA],
         [Tipo.FOGO, Tipo.FOGO],
+        123,
     ],
 )
 def test_multiplicador_defesa_invalida(defesa):

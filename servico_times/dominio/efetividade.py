@@ -10,7 +10,7 @@ def multiplicador(ataque, defesa):
     if not isinstance(ataque, Tipo):
         raise ErroTipoDesconhecido("O tipo de ataque recebido não é válido.")
 
-    if defesa is None or len(defesa) == 0 or len(defesa) > 2:
+    if not isinstance(defesa, (list, tuple)) or len(defesa) == 0 or len(defesa) > 2:
         raise ErroDefesaInvalida("A defesa deve conter entre 1 e 2 tipos.")
 
     for tipo_defensor in defesa:
