@@ -1,6 +1,10 @@
 import pytest
 
-from servico_times.dominio.efetividade import ErroDefesaInvalida, multiplicador
+from servico_times.dominio.efetividade import (
+    ErroDefesaInvalida,
+    multiplicador,
+    perfil_de_defesa,
+)
 from servico_times.dominio.tipos import ErroTipoDesconhecido, Tipo
 
 
@@ -61,3 +65,30 @@ def test_multiplicador_defesa_invalida(defesa):
 def test_multiplicador_tipo_desconhecido(ataque, defesa):
     with pytest.raises(ErroTipoDesconhecido):
         multiplicador(ataque, defesa)
+
+
+def test_perfil_de_defesa_agua_terra():
+    perfil = perfil_de_defesa([Tipo.AGUA, Tipo.TERRA])
+
+    assert len(perfil) == 18
+    assert perfil[Tipo.PLANTA] == 4
+    assert perfil[Tipo.ELETRICO] == 0
+    assert perfil[Tipo.FOGO] == 0.5
+    assert perfil[Tipo.NORMAL] == 1
+
+
+def test_perfil_de_defesa_devolve_dicionario_novo():
+    perfil = perfil_de_defesa([Tipo.AGUA, Tipo.TERRA])
+    perfil[Tipo.FOGO] = 99
+
+    outro_perfil = perfil_de_defesa([Tipo.AGUA, Tipo.TERRA])
+    assert outro_perfil[Tipo.FOGO] == 0.5
+
+
+@pytest.mark.parametrize(
+    "defesa",
+    [None, [Tipo.FOGO, Tipo.AGUA, Tipo.PLANTA]],  # e a lista com 3 tipos
+)
+def test_perfil_de_defesa_defesa_invalida(defesa):
+    with pytest.raises(ErroDefesaInvalida):
+        perfil_de_defesa(defesa)

@@ -1,5 +1,5 @@
 from servico_times.dominio.tabela import TABELA_DE_TIPOS
-from servico_times.dominio.tipos import ErroTipoDesconhecido, Tipo
+from servico_times.dominio.tipos import ErroTipoDesconhecido, Tipo, todos_os_tipos
 
 
 class ErroDefesaInvalida(Exception):
@@ -24,3 +24,7 @@ def multiplicador(ataque, defesa):
     for tipo_defensor in defesa:
         resultado = resultado * TABELA_DE_TIPOS[ataque].get(tipo_defensor, 1)
     return resultado
+
+
+def perfil_de_defesa(defesa):
+    return {ataque: multiplicador(ataque, defesa) for ataque in todos_os_tipos()}
